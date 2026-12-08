@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Engagement Rate Calculator — Free Social Media Score Checker</title>
+  <meta name="description" content="Calculate your Instagram, TikTok, or YouTube engagement rate in seconds. Check your account performance score and share your result." />
+  <meta name="keywords" content="engagement rate calculator, instagram engagement calculator, tiktok engagement rate, social media score checker" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #23304d;
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --good: #10b981;
+      --avg: #f59e0b;
+      --low: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      margin: auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.2s;
+    }
+    .btn:active { background: var(--accent-hover); transform: scale(0.99); }
+    .result-box {
+      display: none;
+      margin-top: 18px;
+      background: linear-gradient(145deg, #162036, #0f1626);
+      border: 1px solid #2d3e63;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+    .result-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+    .rate-value {
+      font-size: 42px;
+      font-weight: 900;
+      margin: 6px 0;
+      color: var(--good);
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .result-desc {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .copy-btn {
+      width: 100%;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ad-slot {
+      margin-top: 16px;
+      min-height: 60px;
+      border: 1px dashed #26334d;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #475569;
+    }
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">FREE CREATOR TOOL</div>
+      <h1>Engagement Rate Calculator</h1>
+      <p class="subtitle">Check your real social media engagement score in seconds</p>
+    </div>
+
+    <div class="card">
+      <div class="group">
+        <label for="platform">Platform</label>
+        <select id="platform">
+          <option value="Instagram">Instagram</option>
+          <option value="TikTok">TikTok</option>
+          <option value="YouTube">YouTube</option>
+          <option value="X / Twitter">X / Twitter</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label for="followers">Total Followers / Subscribers</label>
+        <input type="number" id="followers" placeholder="e.g. 15000" inputmode="numeric" />
+      </div>
+
+      <div class="row">
+        <div class="group">
+          <label for="likes">Avg. Likes</label>
+          <input type="number" id="likes" placeholder="e.g. 650" inputmode="numeric" />
+        </div>
+        <div class="group">
+          <label for="comments">Avg. Comments</label>
+          <input type="number" id="comments" placeholder="e.g. 42" inputmode="numeric" />
+        </div>
+      </div>
+
+      <div class="group">
+        <label for="shares">Avg. Saves / Shares (Optional)</label>
+        <input type="number" id="shares" placeholder="e.g. 30" inputmode="numeric" />
+      </div>
+
+      <button class="btn" onclick="calculateRate()">Calculate Score</button>
+      <div class="result-box" id="resultBox">
+        <div class="result-label" id="resultPlatform">INSTAGRAM ENGAGEMENT RATE</div>
+        <div class="rate-value" id="rateValue">0.00%</div>
+        <div class="status-pill" id="statusPill">CHECKING...</div>
+        <p class="result-desc" id="resultDesc"></p>
+        <button class="copy-btn" onclick="copyResult()">Copy Result to Share</button>
+      </div>
+
+      <div class="ad-slot" id="adSlot">Ad Space Ready</div>
+    </div>
+
+    <div class="footer">Instant Browser Calculation • Free Creator Tool</div>
+  </div>
+
+  <script>
+    let latestShareText = "";
+
+    function calculateRate() {
+      const platform = document.getElementById("platform").value;
+      const followers = parseFloat(document.getElementById("followers").value) || 0;
+      const likes = parseFloat(document.getElementById("likes").value) || 0;
+      const comments = parseFloat(document.getElementById("comments").value) || 0;
+      const shares = parseFloat(document.getElementById("shares").value) || 0;
+
+      if (followers <= 0) {
+        alert("Please enter a valid follower count greater than 0.");
+        return;
+      }
+
+      const totalEngagement = likes + comments + shares;
+      const rate = (totalEngagement / followers) * 100;
+      const formattedRate = rate.toFixed(2) + "%";
+
+      let statusText = "Average";
+      let statusBg = "rgba(245, 158, 11, 0.16)";
+      let statusColor = "#fbbf24";
+      let descText = "Solid baseline engagement. Consistent short-form hooks and clear call-to-actions can push this higher.";
+
+      if (rate >= 5) {
+        statusText = "Viral / High Tier";
+        statusBg = "rgba(16, 185, 129, 0.16)";
+        statusColor = "#34d399";
+        descText = "Strong audience connection. High shareability and active responses give your content strong reach potential.";
+      } else if (rate < 1.5) {
+        statusText = "Low / Needs Boost";
+        statusBg = "rgba(239, 68, 68, 0.16)";
+        statusColor = "#f87171";
+        descText = "Below average relative to follower size. Focus on stronger opening hooks, saves, and comment prompts.";
+      }
+
+      const rateEl = document.getElementById("rateValue");
+      const pillEl = document.getElementById("statusPill");
+      const boxEl = document.getElementById("resultBox");
+
+      document.getElementById("resultPlatform").textContent = platform.toUpperCase() + " ENGAGEMENT RATE";
+      rateEl.textContent = formattedRate;
+      rateEl.style.color = statusColor;
+
+      pillEl.textContent = statusText;
+      pillEl.style.background = statusBg;
+      pillEl.style.color = statusColor;
+
+      document.getElementById("resultDesc").textContent = descText;
+      boxEl.style.display = "block";
+
+      latestShareText = `${platform} Engagement Rate: ${formattedRate} (${statusText}) — Checked with Engagement Rate Calculator`;
+    }
+
+    function copyResult() {
+      if (!latestShareText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(latestShareText).then(() => {
+          alert("Result copied! Ready to paste in your Story, post, or chat.");
+        }).catch(() => {
+          fallbackCopy(latestShareText);
+        });
+      } else {
+        fallbackCopy(latestShareText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      alert("Result copied!");
+    }
+  </script>
+</body>
+    </html>
